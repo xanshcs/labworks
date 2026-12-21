@@ -1,0 +1,114 @@
+Source: terminal output pasted by the student in the troubleshooting conversation.
+Selected verbatim excerpts, not a continuous original CMD transcript. Ellipses indicate omitted lines.
+
+--- Fault-state ipconfig /all ---
+C:\Windows\System32>ipconfig /all
+...
+Ethernet adapter Ethernet0:
+...
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::e95c:21ef:b0b4:e59%7(Preferred)
+   Autoconfiguration IPv4 Address. . : 169.254.220.96(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.0.0
+   Default Gateway . . . . . . . . . :
+...
+   DNS Servers . . . . . . . . . . . : 192.168.9.2
+
+--- Repair ---
+C:\Windows\System32>netsh interface ipv4 set address name="Ethernet0" source=dhcp
+
+
+C:\Windows\System32>netsh interface ipv4 set dnsservers name="Ethernet0" source=dhcp
+
+
+C:\Windows\System32>ipconfig /renew
+
+Windows IP Configuration
+
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Link-local IPv6 Address . . . . . : fe80::e95c:21ef:b0b4:e59%7
+   IPv4 Address. . . . . . . . . . . : 192.168.9.130
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.9.2
+
+C:\Windows\System32>ipconfig /all
+...
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::e95c:21ef:b0b4:e59%7(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.9.130(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 11:46:49 AM
+   Lease Expires . . . . . . . . . . : Sunday, December 20, 2026 12:17:05 PM
+   Default Gateway . . . . . . . . . : 192.168.9.2
+   DHCP Server . . . . . . . . . . . : 192.168.9.254
+...
+   DNS Servers . . . . . . . . . . . : 192.168.9.2
+
+--- After repair ---
+C:\Windows\System32>ping -n 4 192.168.9.2
+...
+Ping statistics for 192.168.9.2:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\Windows\System32>ping -n 4 8.8.8.8
+...
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 123ms, Maximum = 159ms, Average = 138ms
+
+C:\Windows\System32>nslookup google.com
+Server:  UnKnown
+Address:  192.168.9.2
+
+Name:    google.com.localdomain
+Address:  142.250.193.46
+
+
+C:\Windows\System32>ping -n 4 192.168.9.129
+...
+Ping statistics for 192.168.9.129:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 4ms, Average = 1ms
+
+--- After reported reboot ---
+C:\Windows\System32>ipconfig /all
+...
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::e95c:21ef:b0b4:e59%7(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.9.130(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 11:46:49 AM
+   Lease Expires . . . . . . . . . . : Sunday, December 20, 2026 12:17:04 PM
+   Default Gateway . . . . . . . . . : 192.168.9.2
+   DHCP Server . . . . . . . . . . . : 192.168.9.254
+...
+   DNS Servers . . . . . . . . . . . : 192.168.9.2
+
+C:\Windows\System32>ping -n 4 8.8.8.8
+...
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 105ms, Maximum = 144ms, Average = 121ms
+
+C:\Windows\System32>ping -n 4 192.168.9.129
+...
+Ping statistics for 192.168.9.129:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+--- Wrong shell dead end ---
+C:\Windows\System32>ip -br addr
+'ip' is not recognized as an internal or external command,
+operable program or batch file.
