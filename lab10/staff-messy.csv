@@ -1,0 +1,13 @@
+EmployeeID,Name,Department,StartDate
+101,Aigerim,IT,2024-01-15
+102,Arman,HR,2023-05-20
+103,Dana,Finance,2024-03-10
+101,Aigerim,IT,2024-01-15
+104,Alina,it,2024-06-12
+105,Timur,Information Technology,15/07/2024
+106,Asel,hr,2024-08-01
+107,,Finance,2024-09-10
+108,Ali,,2024-10-05
+109,Kamila,FINANCE,2024-11-20
+110,Miras,IT,invalid-date
+111,Amina,Human Resources,2024-12-01
