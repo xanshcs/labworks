@@ -1,0 +1,56 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261227102723
+Username: DESKTOP-158NJR3\Khanshaiym
+RunAs User: DESKTOP-158NJR3\Khanshaiym
+Configuration Name: 
+Machine: DESKTOP-158NJR3 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 8320
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\evidence\run-on-another-machine.txt
+DESKTOP-158NJR3
+
+Sunday, December 27, 2026 10:27:23 AM
+
+Major         : 5
+Minor         : 1
+Build         : 26100
+Revision      : 9444
+MajorRevision : 0
+MinorRevision : 9444
+
+
+Drive        : C
+Provider     : Microsoft.PowerShell.Core\FileSystem
+ProviderPath : C:\Users\Khanshaiym\Desktop\ticket4-hr-csv
+Path         : C:\Users\Khanshaiym\Desktop\ticket4-hr-csv
+
+Rows in: 47
+Duplicates removed: 5
+Rows flagged as unrepairable: 4
+Rows out: 42
+Report saved to: .\output
+Exit code: 0
+
+LastWriteTime : 12/27/2026 10:27:24 AM
+Length        : 5037
+Name          : staff-clean.csv
+
+
+LastWriteTime : 12/27/2026 10:27:24 AM
+Length        : 10556
+Name          : staff-report.html
+
+**********************
+Windows PowerShell transcript end
+End time: 20261227102724
+**********************

@@ -1,0 +1,2 @@
+Write-Error: Input file not found: .\input\missing.csv
+Exit code: 1
