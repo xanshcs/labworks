@@ -1,0 +1,294 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261227094557
+Username: DESKTOP-158NJR3\Khanshaiym
+RunAs User: DESKTOP-158NJR3\Khanshaiym
+Configuration Name: 
+Machine: DESKTOP-158NJR3 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 6656
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is evidence\session-windows.txt
+PS C:\Users\Khanshaiym\labworks\lab11-12-onboarding> .\scripts\tool.ps1 disk
+.\scripts\tool.ps1 users
+.\scripts\tool.ps1 check khanshaiym
+.\scripts\tool.ps1 -h
+.\scripts\tool.ps1 wrong
+$LASTEXITCODE
+.\scripts\tool.ps1 check
+$LASTEXITCODE
+.\scripts\tool.ps1 newuser 'Bad!Name'
+$LASTEXITCODE
+
+Name           Used (GB)     Free (GB) Provider      Root
+----           ---------     --------- --------      ----
+C                  22.10         40.91 FileSystem    C:\
+D                   4.76          0.00 FileSystem    D:\
+E                   0.02          1.97 FileSystem    E:\
+
+AccountExpires         :
+Description            : Built-in account for administering the computer/domain
+Enabled                : False
+FullName               :
+PasswordChangeableDate :
+PasswordExpires        :
+UserMayChangePassword  : True
+PasswordRequired       : True
+PasswordLastSet        :
+LastLogon              :
+Name                   : Administrator
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-500
+PrincipalSource        : Local
+ObjectClass            : User
+
+
+AccountExpires         :
+Description            : A user account managed by the system.
+Enabled                : False
+FullName               :
+PasswordChangeableDate :
+PasswordExpires        :
+UserMayChangePassword  : True
+PasswordRequired       : False
+PasswordLastSet        :
+LastLogon              :
+Name                   : DefaultAccount
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-503
+PrincipalSource        : Local
+ObjectClass            : User
+
+
+AccountExpires         :
+Description            : Built-in account for guest access to the computer/domain
+Enabled                : False
+FullName               :
+PasswordChangeableDate :
+PasswordExpires        :
+UserMayChangePassword  : False
+PasswordRequired       : False
+PasswordLastSet        :
+LastLogon              :
+Name                   : Guest
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-501
+PrincipalSource        : Local
+ObjectClass            : User
+
+
+AccountExpires         :
+Description            :
+Enabled                : True
+FullName               :
+PasswordChangeableDate : 10/25/2026 7:41:23 PM
+PasswordExpires        :
+UserMayChangePassword  : True
+PasswordRequired       : False
+PasswordLastSet        : 10/25/2026 7:41:23 PM
+LastLogon              : 12/27/2026 9:19:41 AM
+Name                   : Khanshaiym
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-1001
+PrincipalSource        : Local
+ObjectClass            : User
+
+
+AccountExpires         :
+Description            : A user account managed and used by the system for Windows
+                         Defender Application Guard scenarios.
+Enabled                : False
+FullName               :
+PasswordChangeableDate : 10/25/2026 7:24:50 PM
+PasswordExpires        : 12/6/2026 6:24:50 PM
+UserMayChangePassword  : True
+PasswordRequired       : True
+PasswordLastSet        : 10/25/2026 7:24:50 PM
+LastLogon              :
+Name                   : WDAGUtilityAccount
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-504
+PrincipalSource        : Local
+ObjectClass            : User
+
+
+AccountExpires         :
+Description            :
+Enabled                : True
+FullName               :
+PasswordChangeableDate : 10/25/2026 7:41:23 PM
+PasswordExpires        :
+UserMayChangePassword  : True
+PasswordRequired       : False
+PasswordLastSet        : 10/25/2026 7:41:23 PM
+LastLogon              : 12/27/2026 9:19:41 AM
+Name                   : Khanshaiym
+SID                    : S-1-5-21-1739917664-2579463716-3791593533-1001
+PrincipalSource        : Local
+ObjectClass            : User
+
+1. Disk
+2. Users
+3. Check
+4. NewUser
+Invalid option
+Invalid option
+2
+Invalid or missing username
+2
+Invalid or missing username
+2
+
+
+PS C:\Users\Khanshaiym\labworks\lab11-12-onboarding> .\scripts\tool.ps1 --help
+.\scripts\tool.ps1 wrong
+$LASTEXITCODE
+.\scripts\tool.ps1 check
+$LASTEXITCODE
+.\scripts\tool.ps1 newuser 'Bad!Name'
+$LASTEXITCODE
+Usage: tool.ps1 disk|users|check USER|newuser USER
+Invalid option
+2
+Invalid or missing username
+2
+Invalid or missing username
+2
+PS C:\Users\Khanshaiym\labworks\lab11-12-onboarding> .\scripts\tool.ps1 newuser dabenova
+
+The command completed successfully.
+User created successfully
+Name     Enabled Description
+----     ------- -----------
+dabenova True
+
+
+PS C:\Users\Khanshaiym\labworks\lab11-12-onboarding> .\scripts\tool.ps1 check dabenova
+Get-LocalGroupMember -SID S-1-5-32-545
+Get-LocalGroupMember -SID S-1-5-32-544
+net user dabenova
+.\scripts\tool.ps1 newuser dabenova
+$LASTEXITCODE
+
+Name     Enabled Description
+----     ------- -----------
+dabenova True
+
+Name            : DESKTOP-158NJR3\dabenova
+SID             : S-1-5-21-1739917664-2579463716-3791593533-1002
+PrincipalSource : Local
+ObjectClass     : User
+
+
+Name            : NT AUTHORITY\Authenticated Users
+SID             : S-1-5-11
+PrincipalSource : Unknown
+ObjectClass     : Group
+
+
+Name            : NT AUTHORITY\INTERACTIVE
+SID             : S-1-5-4
+PrincipalSource : Unknown
+ObjectClass     : Group
+
+
+Name            : DESKTOP-158NJR3\Administrator
+SID             : S-1-5-21-1739917664-2579463716-3791593533-500
+PrincipalSource : Local
+ObjectClass     : User
+
+
+Name            : DESKTOP-158NJR3\Khanshaiym
+SID             : S-1-5-21-1739917664-2579463716-3791593533-1001
+PrincipalSource : Local
+ObjectClass     : User
+
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/27/2026 9:48:40 AM
+Password expires             2/7/2027 9:48:40 AM
+Password changeable          12/27/2026 9:48:40 AM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *Users
+Global Group memberships     *None
+The command completed successfully.
+User already exists
+3
+
+
+PS C:\Users\Khanshaiym\labworks\lab11-12-onboarding> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261227094920
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261227095240
+Username: DESKTOP-158NJR3\Khanshaiym
+RunAs User: DESKTOP-158NJR3\Khanshaiym
+Configuration Name: 
+Machine: DESKTOP-158NJR3 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 6656
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is evidence\session-windows.txt
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>khanshaiym            console             1  Active      none   12/27/2026 9:19 AM
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/27/2026 9:52:40 AM
+Password expires             2/7/2027 9:52:40 AM
+Password changeable          12/27/2026 9:52:40 AM
+Password required            Yes
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *Users
+Global Group memberships     *None
+The command completed successfully.
+User already exists
+3
+**********************
+Windows PowerShell transcript end
+End time: 20261227095240
+**********************
